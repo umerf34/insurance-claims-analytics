@@ -1,0 +1,16 @@
+premium_rank,agent_id,agent_name,city,channel,policies_issued,written_premium_inr,avg_premium_inr
+1,AGT043,Aadhya Nair,Bengaluru,Field,91,1927938.05,21186.13
+2,AGT053,Rahul Sharma,Bengaluru,Field,59,1723660.52,29214.59
+3,AGT045,Priya Gupta,Gurugram,Field,58,1609336.21,27747.18
+4,AGT002,Anika Saxena,Gurugram,Field,59,1556942.24,26388.85
+5,AGT057,Tanvi Verma,Bengaluru,Tele-sales,70,1532084.99,21886.93
+6,AGT022,Tanvi Nair,Gurugram,Tele-sales,49,1369169.9,27942.24
+7,AGT070,Amit Chopra,Delhi,Tele-sales,43,1257020.72,29233.04
+8,AGT044,Anika Singh,Lucknow,Tele-sales,50,1247963.83,24959.28
+9,AGT009,Neha Desai,Delhi,Partner Desk,43,1223786.68,28460.16
+10,AGT007,Harsh Mehta,Mumbai,Field,43,1202412.42,27963.08
+11,AGT008,Nikhil Joshi,Delhi,Tele-sales,34,1199649.44,35283.81
+12,AGT059,Aarav Patel,Delhi,Tele-sales,33,1158447.42,35104.47
+13,AGT032,Sai Mehta,Lucknow,Tele-sales,53,1131498.54,21349.03
+14,AGT011,Sai Rao,Delhi,Tele-sales,40,1117425.69,27935.64
+15,AGT051,Aadhya Saxena,Gurugram,Partner Desk,41,1100188.68,26833.87

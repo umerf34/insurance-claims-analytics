@@ -1,0 +1,4 @@
+product_line,settled_claims,avg_settlement_days,min_settlement_days,max_settlement_days,claims_over_21_days,pct_over_21_days
+Health,167,18.2,4.0,39.0,54,32.34
+Term Life,4,17.5,4.0,27.0,2,50.0
+Motor,234,16.9,4.0,38.0,67,28.63

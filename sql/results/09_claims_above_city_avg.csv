@@ -1,0 +1,26 @@
+claim_id,policy_id,city,product_line,claim_type,claim_status,settled_amount_inr,city_avg_settled_inr,times_city_avg
+CLM00291,POL01554,Delhi,Term Life,Death claim,Approved,12366835.18,397216.85,31.13
+CLM00213,POL01104,Hyderabad,Term Life,Death claim,Approved,8217456.13,353503.08,23.25
+CLM00210,POL01090,Delhi,Term Life,Death claim,Approved,6645123.47,397216.85,16.73
+CLM00426,POL02482,Mumbai,Health,Day-care procedure,Approved,384828.83,45122.67,8.53
+CLM00274,POL01466,Bengaluru,Health,Hospitalisation,Approved,527885.72,62005.27,8.51
+CLM00017,POL00096,Lucknow,Health,Day-care procedure,Approved,335601.57,48956.55,6.86
+CLM00001,POL00004,Kolkata,Health,Day-care procedure,Approved,229002.41,48090.55,4.76
+CLM00122,POL00602,Jaipur,Health,Pre/post hospitalisation,Approved,143408.52,30204.85,4.75
+CLM00012,POL00069,Noida,Health,Pre/post hospitalisation,Approved,136607.45,32506.55,4.2
+CLM00367,POL02040,Mumbai,Health,Critical illness,Approved,189191.54,45122.67,4.19
+CLM00321,POL01736,Ahmedabad,Health,Pre/post hospitalisation,Approved,239295.31,66142.51,3.62
+CLM00381,POL02120,Gurugram,Health,Pre/post hospitalisation,Approved,131915.88,37296.0,3.54
+CLM00377,POL02102,Mumbai,Health,Day-care procedure,Approved,151011.73,45122.67,3.35
+CLM00340,POL01832,Noida,Health,Pre/post hospitalisation,Approved,105303.24,32506.55,3.24
+CLM00284,POL01498,Indore,Health,Critical illness,Approved,86257.25,26964.65,3.2
+CLM00201,POL01061,Noida,Health,Day-care procedure,Approved,97588.78,32506.55,3.0
+CLM00273,POL01456,Noida,Health,Hospitalisation,Approved,95867.98,32506.55,2.95
+CLM00395,POL02220,Chennai,Motor,Windshield / minor,Approved,79299.34,27370.56,2.9
+CLM00359,POL01968,Pune,Health,Day-care procedure,Approved,155454.93,54436.74,2.86
+CLM00336,POL01795,Chennai,Health,Pre/post hospitalisation,Approved,73926.45,27370.56,2.7
+CLM00015,POL00095,Gurugram,Health,Pre/post hospitalisation,Approved,95555.9,37296.0,2.56
+CLM00093,POL00446,Mumbai,Health,Critical illness,Approved,114969.45,45122.67,2.55
+CLM00303,POL01613,Noida,Health,Hospitalisation,Approved,81566.45,32506.55,2.51
+CLM00057,POL00289,Chennai,Health,Pre/post hospitalisation,Partial,66678.05,27370.56,2.44
+CLM00091,POL00441,Chandigarh,Health,Day-care procedure,Approved,100650.0,41356.1,2.43
