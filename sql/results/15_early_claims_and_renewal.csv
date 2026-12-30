@@ -1,0 +1,4 @@
+claim_timing,policies_due,renewed,renewal_rate_pct,share_of_renewal_book_pct
+Claim after 30 days,285,186,65.26,17.58
+No claim,1313,990,75.4,81.0
+Claim within 30 days,23,19,82.61,1.42

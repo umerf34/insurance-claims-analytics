@@ -1,0 +1,20 @@
+product_line,age_band,smoker_group,policies,written_premium_inr,settled_claims_inr,claim_ratio_pct
+Term Life,21-29,Non-smoker,62,2084275.75,12366835.18,593.34
+Term Life,30-39,Non-smoker,101,4046987.54,8217456.13,203.05
+Health,40-49,Smoker,53,1836123.68,953418.32,51.93
+Health,30-39,Smoker,75,2296532.43,1144645.9,49.84
+Motor,40-49,Non-smoker,222,2937090.87,1265502.13,43.09
+Motor,50+,Non-smoker,83,1075299.05,438395.53,40.77
+Health,21-29,Non-smoker,257,7632930.46,2842995.85,37.25
+Motor,30-39,Smoker,76,1132323.68,407681.33,36.0
+Motor,21-29,Non-smoker,295,4301438.11,1365883.21,31.75
+Motor,21-29,Smoker,63,722415.63,214486.24,29.69
+Health,30-39,Non-smoker,343,9783660.34,2839964.64,29.03
+Motor,30-39,Non-smoker,356,5076861.4,1269547.22,25.01
+Health,21-29,Smoker,49,1628978.27,396050.09,24.31
+Motor,40-49,Smoker,34,492709.83,108873.07,22.1
+Health,40-49,Non-smoker,222,8584162.44,1728216.8,20.13
+Health,50+,Non-smoker,69,3253296.84,461912.39,14.2
+Term Life,30-39,Smoker,27,1004403.96,0.0,0.0
+Term Life,40-49,Non-smoker,58,2536097.97,0.0,0.0
+Term Life,50+,Non-smoker,26,1519549.29,0.0,0.0

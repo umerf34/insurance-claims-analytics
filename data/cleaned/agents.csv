@@ -1,0 +1,73 @@
+agent_id,agent_name,city,channel,hire_date,team
+AGT001,Aadhya Mehta,Kolkata,Field,2020-06-08,Kolkata Sales
+AGT002,Anika Saxena,Gurugram,Field,2019-09-09,Gurugram Sales
+AGT003,Sai Bhat,Ahmedabad,Tele-sales,2020-12-15,Ahmedabad Sales
+AGT004,Pooja Pillai,Chandigarh,Field,2021-03-09,Chandigarh Sales
+AGT005,Ishaan Gupta,Pune,Tele-sales,2021-03-09,Pune Sales
+AGT006,Kabir Pillai,Ahmedabad,Field,2020-10-20,Ahmedabad Sales
+AGT007,Harsh Mehta,Mumbai,Field,2022-08-03,Mumbai Sales
+AGT008,Nikhil Joshi,Delhi,Tele-sales,2019-07-25,Delhi Sales
+AGT009,Neha Desai,Delhi,Partner Desk,2020-02-10,Delhi Sales
+AGT010,Karan Khan,Mumbai,Tele-sales,2020-02-09,Mumbai Sales
+AGT011,Sai Rao,Delhi,Tele-sales,2021-02-20,Delhi Sales
+AGT012,Varun Mehta,Hyderabad,Field,2021-02-03,Hyderabad Sales
+AGT013,Rahul Agarwal,Chennai,Field,2022-06-25,Chennai Sales
+AGT014,Aditi Nair,Mumbai,Field,2019-10-14,Mumbai Sales
+AGT015,Ayaan Kapoor,Delhi,Field,2019-10-14,Delhi Sales
+AGT016,Diya Rao,Hyderabad,Field,2022-10-24,Hyderabad Sales
+AGT017,Ira Sharma,Pune,Tele-sales,2020-12-25,Pune Sales
+AGT018,Priya Joshi,Hyderabad,Tele-sales,2022-04-29,Hyderabad Sales
+AGT019,Navya Malhotra,Kolkata,Tele-sales,2020-09-24,Kolkata Sales
+AGT020,Pari Sharma,Noida,Tele-sales,2020-10-22,Noida Sales
+AGT021,Ananya Saxena,Delhi,Tele-sales,2021-10-28,Delhi Sales
+AGT022,Tanvi Nair,Gurugram,Tele-sales,2019-09-16,Gurugram Sales
+AGT023,Ira Chopra,Hyderabad,Field,2022-05-17,Hyderabad Sales
+AGT024,Ananya Kapoor,Mumbai,Tele-sales,2019-12-18,Mumbai Sales
+AGT025,Vihaan Agarwal,Gurugram,Tele-sales,2022-06-13,Gurugram Sales
+AGT026,Karan Chopra,Delhi,Tele-sales,2020-03-10,Delhi Sales
+AGT027,Aadhya Singh,Chennai,Tele-sales,2021-01-07,Chennai Sales
+AGT028,Pari Khan,Hyderabad,Tele-sales,2021-06-10,Hyderabad Sales
+AGT029,Harsh Khan,Delhi,Field,2021-08-05,Delhi Sales
+AGT030,Meera Saxena,Noida,Field,2019-07-04,Noida Sales
+AGT031,Aadhya Mishra,Chennai,Tele-sales,2019-12-11,Chennai Sales
+AGT032,Sai Mehta,Lucknow,Tele-sales,2021-11-03,Lucknow Sales
+AGT033,Kiara Malhotra,Noida,Partner Desk,2019-11-15,Noida Sales
+AGT034,Myra Mishra,Kolkata,Tele-sales,2022-03-11,Kolkata Sales
+AGT035,Kiara Gupta,Hyderabad,Tele-sales,2022-04-29,Hyderabad Sales
+AGT036,Pooja Sharma,Mumbai,Tele-sales,2020-06-15,Mumbai Sales
+AGT037,Sai Rao,Mumbai,Tele-sales,2020-05-31,Mumbai Sales
+AGT038,Kabir Desai,Delhi,Tele-sales,2022-06-17,Delhi Sales
+AGT039,Kiara Iyer,Mumbai,Partner Desk,2020-08-04,Mumbai Sales
+AGT040,Diya Agarwal,Pune,Tele-sales,2022-10-03,Pune Sales
+AGT041,Myra Mehta,Pune,Tele-sales,2020-05-17,Pune Sales
+AGT042,Riya Nair,Pune,Tele-sales,2019-05-26,Pune Sales
+AGT043,Aadhya Nair,Bengaluru,Field,2019-09-21,Bengaluru Sales
+AGT044,Anika Singh,Lucknow,Tele-sales,2022-10-05,Lucknow Sales
+AGT045,Priya Gupta,Gurugram,Field,2020-05-24,Gurugram Sales
+AGT046,Varun Agarwal,Chennai,Tele-sales,2021-10-22,Chennai Sales
+AGT047,Ishaan Reddy,Chandigarh,Tele-sales,2019-04-06,Chandigarh Sales
+AGT048,Rahul Kapoor,Mumbai,Field,2022-09-13,Mumbai Sales
+AGT049,Harsh Pillai,Noida,Tele-sales,2022-02-04,Noida Sales
+AGT050,Yash Desai,Noida,Tele-sales,2021-10-09,Noida Sales
+AGT051,Aadhya Saxena,Gurugram,Partner Desk,2021-09-28,Gurugram Sales
+AGT052,Isha Kulkarni,Kolkata,Partner Desk,2019-03-14,Kolkata Sales
+AGT053,Rahul Sharma,Bengaluru,Field,2021-02-11,Bengaluru Sales
+AGT054,Aditi Gupta,Mumbai,Field,2020-01-03,Mumbai Sales
+AGT055,Varun Desai,Noida,Tele-sales,2022-10-26,Noida Sales
+AGT056,Aditi Singh,Jaipur,Tele-sales,2021-12-15,Jaipur Sales
+AGT057,Tanvi Verma,Bengaluru,Tele-sales,2020-03-13,Bengaluru Sales
+AGT058,Rahul Saxena,Kolkata,Tele-sales,2022-02-12,Kolkata Sales
+AGT059,Aarav Patel,Delhi,Tele-sales,2019-05-30,Delhi Sales
+AGT060,Harsh Gupta,Chennai,Tele-sales,2021-12-30,Chennai Sales
+AGT061,Kiara Mehta,Chennai,Field,2020-01-11,Chennai Sales
+AGT062,Vihaan Mishra,Chennai,Tele-sales,2022-02-08,Chennai Sales
+AGT063,Varun Verma,Delhi,Tele-sales,2020-10-03,Delhi Sales
+AGT064,Sara Pillai,Pune,Partner Desk,2021-05-19,Pune Sales
+AGT065,Karan Joshi,Noida,Tele-sales,2019-04-26,Noida Sales
+AGT066,Isha Gupta,Hyderabad,Tele-sales,2022-09-30,Hyderabad Sales
+AGT067,Harsh Singh,Mumbai,Partner Desk,2022-10-25,Mumbai Sales
+AGT068,Aadhya Joshi,Ahmedabad,Field,2020-08-26,Ahmedabad Sales
+AGT069,Arjun Nair,Gurugram,Field,2020-05-27,Gurugram Sales
+AGT070,Amit Chopra,Delhi,Tele-sales,2019-10-18,Delhi Sales
+AGT071,Pari Nair,Jaipur,Tele-sales,2020-01-28,Jaipur Sales
+AGT072,Arjun Pillai,Mumbai,Partner Desk,2021-04-29,Mumbai Sales

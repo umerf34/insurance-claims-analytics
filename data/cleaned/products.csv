@@ -1,0 +1,9 @@
+product_id,product_name,product_line,insurer_partner,typical_sum_insured_inr
+HLT-IND,Individual Health,Health,Niva Bupa,500000
+HLT-FAM,Family Floater,Health,Star Health,1000000
+HLT-TOP,Super Top-up,Health,Care Health,2000000
+MTR-CAR,Comprehensive Car,Motor,ICICI Lombard,800000
+MTR-TW,Two-Wheeler Comprehensive,Motor,Bajaj Allianz,80000
+MTR-TP,Third Party Motor,Motor,New India Assurance,750000
+TRM-STD,Term Life,Term Life,HDFC Life,10000000
+TRM-ROP,Term with Return of Premium,Term Life,Max Life,7500000

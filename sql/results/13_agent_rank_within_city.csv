@@ -1,0 +1,37 @@
+city,city_rank,agent_id,agent_name,channel,policies_issued,written_premium_inr
+Ahmedabad,1,AGT003,Sai Bhat,Tele-sales,42,1043107.46
+Ahmedabad,2,AGT068,Aadhya Joshi,Field,37,984277.0
+Ahmedabad,3,AGT006,Kabir Pillai,Field,41,888455.5
+Bengaluru,1,AGT043,Aadhya Nair,Field,91,1927938.05
+Bengaluru,2,AGT053,Rahul Sharma,Field,59,1723660.52
+Bengaluru,3,AGT057,Tanvi Verma,Tele-sales,70,1532084.99
+Chandigarh,1,AGT004,Pooja Pillai,Field,40,910529.33
+Chandigarh,2,AGT047,Ishaan Reddy,Tele-sales,32,703956.78
+Chennai,1,AGT027,Aadhya Singh,Tele-sales,25,721492.71
+Chennai,2,AGT031,Aadhya Mishra,Tele-sales,33,709110.31
+Chennai,3,AGT060,Harsh Gupta,Tele-sales,26,609584.09
+Delhi,1,AGT070,Amit Chopra,Tele-sales,43,1257020.72
+Delhi,2,AGT009,Neha Desai,Partner Desk,43,1223786.68
+Delhi,3,AGT008,Nikhil Joshi,Tele-sales,34,1199649.44
+Gurugram,1,AGT045,Priya Gupta,Field,58,1609336.21
+Gurugram,2,AGT002,Anika Saxena,Field,59,1556942.24
+Gurugram,3,AGT022,Tanvi Nair,Tele-sales,49,1369169.9
+Hyderabad,1,AGT035,Kiara Gupta,Tele-sales,30,991564.04
+Hyderabad,2,AGT023,Ira Chopra,Field,27,839150.15
+Hyderabad,3,AGT016,Diya Rao,Field,29,837455.13
+Jaipur,1,AGT071,Pari Nair,Tele-sales,47,970559.8
+Jaipur,2,AGT056,Aditi Singh,Tele-sales,50,934193.02
+Kolkata,1,AGT052,Isha Kulkarni,Partner Desk,29,771101.15
+Kolkata,2,AGT001,Aadhya Mehta,Field,27,692391.91
+Kolkata,3,AGT019,Navya Malhotra,Tele-sales,23,634077.3
+Lucknow,1,AGT044,Anika Singh,Tele-sales,50,1247963.83
+Lucknow,2,AGT032,Sai Mehta,Tele-sales,53,1131498.54
+Mumbai,1,AGT007,Harsh Mehta,Field,43,1202412.42
+Mumbai,2,AGT010,Karan Khan,Tele-sales,41,974815.09
+Mumbai,3,AGT039,Kiara Iyer,Partner Desk,35,940127.78
+Noida,1,AGT020,Pari Sharma,Tele-sales,33,1053329.89
+Noida,2,AGT033,Kiara Malhotra,Partner Desk,35,946647.32
+Noida,3,AGT050,Yash Desai,Tele-sales,39,891544.97
+Pune,1,AGT040,Diya Agarwal,Tele-sales,36,1031871.76
+Pune,2,AGT042,Riya Nair,Tele-sales,40,933362.87
+Pune,3,AGT041,Myra Mehta,Tele-sales,36,718138.4

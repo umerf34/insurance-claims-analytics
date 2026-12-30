@@ -1,0 +1,9 @@
+product_line,product_name,policies_due,renewed,lapsed,renewal_rate_pct,lapse_rate_pct,avg_premium_change_pct
+Term Life,Term with Return of Premium,63,43,20,68.25,31.75,6.13
+Motor,Comprehensive Car,299,210,89,70.23,29.77,5.74
+Health,Super Top-up,133,94,39,70.68,29.32,6.75
+Health,Individual Health,282,200,82,70.92,29.08,8.44
+Term Life,Term Life,137,101,36,73.72,26.28,7.71
+Health,Family Floater,272,206,66,75.74,24.26,8.29
+Motor,Third Party Motor,180,140,40,77.78,22.22,4.64
+Motor,Two-Wheeler Comprehensive,255,201,54,78.82,21.18,5.69

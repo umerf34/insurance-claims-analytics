@@ -1,0 +1,38 @@
+product_line,city,policies,written_premium_inr,settled_claims_inr,claims,claim_ratio_pct,claim_ratio_band
+Term Life,Delhi,39,1820909.65,19011958.65,3,1044.09,High
+Term Life,Hyderabad,24,1021936.41,8217456.13,1,804.11,High
+Health,Ahmedabad,50,1447077.77,825250.92,12,57.03,Watch
+Motor,Mumbai,158,2235910.99,1097156.47,47,49.07,Stable
+Health,Kolkata,41,1394750.47,573621.32,9,41.13,Stable
+Motor,Jaipur,47,484695.16,197749.51,11,40.8,Stable
+Motor,Gurugram,118,1752774.95,687566.19,33,39.23,Stable
+Health,Chandigarh,29,734587.42,286292.29,5,38.97,Stable
+Health,Mumbai,131,4700976.67,1745571.6,23,37.13,Stable
+Health,Bengaluru,87,2741286.8,990256.83,15,36.12,Stable
+Motor,Chandigarh,30,469555.13,168624.79,8,35.91,Stable
+Health,Lucknow,42,1153033.75,413239.87,6,35.84,Stable
+Motor,Bengaluru,93,1244268.8,435864.46,15,35.03,Stable
+Motor,Delhi,147,1959358.3,683285.84,26,34.87,Stable
+Motor,Noida,106,1444756.15,500205.34,32,34.62,Stable
+Health,Pune,74,2172557.33,731500.12,8,33.67,Stable
+Motor,Chennai,75,979036.05,313093.84,16,31.98,Stable
+Health,Noida,94,2762315.68,800056.52,14,28.96,Stable
+Motor,Pune,81,1083844.22,302798.0,15,27.94,Stable
+Health,Delhi,164,6360397.94,1754465.33,32,27.58,Stable
+Motor,Hyderabad,84,1231114.49,336624.25,16,27.34,Stable
+Health,Kochi,43,1279481.69,340149.39,6,26.58,Stable
+Health,Jaipur,35,972238.0,225118.38,5,23.15,Stable
+Health,Gurugram,113,3985948.09,916161.82,20,22.98,Stable
+Health,Hyderabad,78,2859791.88,636999.76,14,22.27,Stable
+Motor,Lucknow,48,688353.87,125282.22,9,18.2,Stable
+Health,Indore,37,963148.98,174264.09,6,18.09,Stable
+Motor,Kolkata,45,601548.96,99646.33,7,16.56,Stable
+Motor,Ahmedabad,45,638391.52,100744.29,8,15.78,Stable
+Motor,Indore,31,530172.93,68417.77,6,12.9,Stable
+Health,Chennai,63,2105697.11,206946.81,8,9.83,Stable
+Motor,Kochi,30,451221.15,9427.16,3,2.09,Stable
+Term Life,Bengaluru,30,892037.47,0.0,0,0.0,Stable
+Term Life,Gurugram,38,1601835.4,0.0,0,0.0,Stable
+Term Life,Kolkata,20,817091.89,0.0,0,0.0,Stable
+Term Life,Mumbai,40,1750611.15,0.0,0,0.0,Stable
+Term Life,Noida,25,1193228.94,0.0,0,0.0,Stable
