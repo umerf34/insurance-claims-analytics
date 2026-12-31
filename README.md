@@ -1,42 +1,22 @@
-# Insurance policies, claims, and conversion analytics
+# Insurance leads, claims, and renewals
 
-Portfolio project by **Umer Farooq** for a Data Analyst role.
+I'm Umer Farooq. I work as a data analyst (SQL, Python, Excel, Power BI) and put this together as a portfolio project.
 
-This repo walks through a realistic analytics workflow for an Indian insurance aggregator:
-lead conversion, policy issuance, claims, and first-term renewal. The work is built to show
-hands-on **SQL** and **Python**, plus charts that a business team could take into Excel or Power BI.
+I wanted to look at a few questions an Indian insurance aggregator would actually ask. Which lead sources turn into issued policies? Where is the claim ratio high by product and city? Does a bigger renewal hike line up with more people leaving? And which health groups look worse on claims?
 
-> **Data notice:** every table in this project is **synthetic**. It was generated with a seeded
-> Python script. It is not Policybazaar data, insurer data, or real customer data.
+The book is health, motor, and term life across 15 Indian cities. Premiums are in INR. Lead sources look like a comparison site: referral, partner bank, Google Ads, Facebook/Instagram, and a few others.
 
-## Business problem
+The data is synthetic. I generated it with `python/generate_data.py` using seed 42. It is not Policybazaar data, insurer data, or real customer data.
 
-An insurance aggregator needs a clear view of four questions:
+## Why the data is made up
 
-1. Which lead sources actually convert into issued policies?
-2. Where is the claim ratio high by product and city?
-3. Which products and premium changes are linked to weaker renewal?
-4. Which customer segments look higher risk on health claims?
+I checked a couple of public files first: Kaggle insurance-claims extracts (Apache 2.0 / CC BY 4.0) and the UCI COIL 2000 insurance benchmark (CC BY 4.0). They're usable for claims EDA, but they're mostly US auto/health in USD. No Indian aggregator funnel (lead to quote to policy), no INR, and not health + motor + term in one book. So I didn't mix them in.
 
-The analysis uses a simplified book of health, motor, and term-life policies across 15 Indian cities,
-with premiums in INR and lead sources similar to a comparison platform.
+Licence: original synthetic data created for this repository. Free to use for learning and portfolio review.
 
-## Dataset
+Leads run from 2023-01-01 to 2025-12-31.
 
-| Item | Detail |
-| --- | --- |
-| Type | Synthetic, reproducible |
-| Generator | `python/generate_data.py` |
-| Seed | `42` |
-| Period | Leads from 2023-01-01 to 2025-12-31 |
-| Licence | Original synthetic data created for this repository. Free to use for learning and portfolio review. |
-| Why synthetic | Public insurance datasets are usually US auto/health files in USD. They do not include an Indian aggregator funnel (lead source → quote → policy), INR premiums, or health/motor/term products together. |
-
-Public datasets reviewed while scoping the project included Kaggle insurance-claims extracts
-(Apache 2.0 / CC BY 4.0) and the UCI COIL 2000 insurance benchmark (CC BY 4.0). Those files are useful
-for claims EDA, but they do not match this business problem, so they were not mixed into the tables.
-
-### Tables after cleaning
+After cleaning:
 
 | Table | Rows | Grain |
 | --- | ---: | --- |
@@ -48,47 +28,28 @@ for claims EDA, but they do not match this business problem, so they were not mi
 | claims | 439 | One claim |
 | renewals | 1,621 | One first-term renewal decision |
 
-The raw extract is intentionally messy: mixed city spellings (`Gurgaon` / `Gurugram`), currency strings,
-duplicate leads, missing ages, mixed date formats, and a few orphan claims. Cleaning and validation
-are in `python/clean_validate.py`. The schema is in [`data/schema.md`](data/schema.md).
+The raw extract is messy on purpose. City names don't match (`Gurgaon` / `Gurugram`), some premiums are currency strings, there are duplicate leads, missing ages, mixed date formats, and a few orphan claims. Cleaning is in `python/clean_validate.py`. Column notes are in [`data/schema.md`](data/schema.md).
 
 ## Tools
 
-- **SQL (SQLite):** joins, CTEs, subqueries, `CASE`, aggregations, `RANK`, running totals, `LAG`
-- **Python:** Pandas, NumPy, Matplotlib, Seaborn, scikit-learn
-- **Notebook:** executed EDA and a simple logistic regression
-- **Optional BI:** Power BI-ready CSVs in `reports/powerbi/`
+SQL on SQLite: joins, CTEs, subqueries, CASE, aggregations, RANK, running totals, LAG.
 
-## Project structure
+Python: Pandas, NumPy, Matplotlib, Seaborn, scikit-learn. The notebook has the EDA and a small logistic regression.
+
+Power BI is optional. The CSVs in `reports/powerbi/` can be loaded as-is. I haven't built a `.pbix` file.
+
+## What's in the repo
 
 ```
-data/
-  raw/                 messy synthetic extract
-  cleaned/             cleaned tables + validation report
-  schema.md            column dictionary and metric definitions
-sql/
-  00_schema.sql        SQLite table definitions
-  01_...15_*.sql       business queries
-  results/             query outputs from the last run
-python/
-  generate_data.py
-  clean_validate.py
-  build_database.py
-  run_sql.py
-  create_notebook.py
-  export_powerbi.py
-  write_insights.py
-notebooks/
-  01_eda_and_analysis.ipynb
-reports/
-  insights.md
-  charts/
-  powerbi/
-  powerbi_dashboard_layout.md
-images/                chart copies for the README
-Makefile
-run_all.sh
-requirements.txt
+data/raw/                 messy synthetic extract
+data/cleaned/             cleaned tables + validation report
+data/schema.md            columns and metric definitions
+sql/                      schema + queries 01 to 15
+sql/results/              query outputs from the last run
+python/                   generate, clean, load, run SQL, notebook, exports
+notebooks/                EDA and the renewal model
+reports/                  insights, charts, Power BI files
+images/                   chart copies for this README
 ```
 
 ## How to run
@@ -98,61 +59,41 @@ python3 -m pip install -r requirements.txt
 make all
 ```
 
-Or:
+Or `bash run_all.sh`. Same pipeline: regenerate the data, clean it, build `data/insurance.db`, run the SQL, execute the notebook, write the reports.
 
-```bash
-bash run_all.sh
-```
-
-`make all` regenerates the data, cleans it, builds `data/insurance.db`, runs the SQL queries,
-executes the notebook, and writes the reports.
-
-To inspect one query:
+One query:
 
 ```bash
 sqlite3 data/insurance.db < sql/04_conversion_funnel_by_lead_source.sql
 ```
 
-## Key SQL highlights
+Queries `01` to `15` each have the question in a comment at the top. Results land in `sql/results/`.
 
-| Query | Business question | SQL techniques |
-| --- | --- | --- |
-| `01_portfolio_kpis.sql` | What are the headline KPIs? | aggregations, scalar subqueries |
-| `02_claim_ratio_by_product_city.sql` | Where is claim ratio high? | joins, CTEs, `CASE` |
-| `03_renewal_churn_by_product.sql` | Which products renew poorly? | joins, `CASE` |
-| `04_conversion_funnel_by_lead_source.sql` | Which sources convert? | CTE, `CASE` |
-| `05_top_agents.sql` | Who writes the most premium? | joins, `RANK` |
-| `06_monthly_premium_trend.sql` | How did premium build over time? | running total window |
-| `07_mom_premium_change.sql` | Which months jumped or dropped? | `LAG`, `CASE` |
-| `08_high_risk_segments.sql` | Which age/smoker groups look risky? | CTE, `CASE`, joins |
-| `09_claims_above_city_avg.sql` | Which claims are unusually large? | subquery, joins |
-| `10_settlement_tat_by_product.sql` | How long do claims take to settle? | joins, `CASE` |
-| `11_lead_source_premium_yield.sql` | Which sources produce premium per lead? | CTE, left join |
-| `12_customer_multi_product.sql` | Do multi-line customers renew differently? | CTE, subquery |
-| `13_agent_rank_within_city.sql` | Who leads each city? | `RANK() PARTITION BY` |
-| `14_premium_bands.sql` | Does claim ratio change by premium band? | `CASE`, joins |
-| `15_early_claims_and_renewal.sql` | Do early claims line up with lapse? | CTE, subquery, `CASE` |
+How I defined the main rates:
 
-Metric definitions:
+- Conversion rate = issued policies / leads
+- Claim ratio = settled claim amount / written annual premium
+- Renewal rate = renewed policies / policies whose first term ended by 2025-12-31
 
-- **Conversion rate** = issued policies / leads
-- **Claim ratio** = settled claim amount / written annual premium
-- **Renewal rate** = renewed policies / policies whose first term ended by 2025-12-31
+The claim ratio here is a simple settled/written number. It is not an earned-premium actuarial loss ratio.
 
-The claim ratio is a simplified portfolio measure. It is not an earned-premium actuarial loss ratio.
+## What I found
 
-## Key insights
+These numbers are from the seed-42 run. Longer notes are in [`reports/insights.md`](reports/insights.md).
 
-These numbers come from the seed-42 run. Full write-up: [`reports/insights.md`](reports/insights.md).
+12,000 leads produced 2,530 policies. That's 21.08% conversion and ₹6.45 crore written premium.
 
-1. **12,000 leads produced 2,530 policies**, a **21.08%** conversion rate and **₹6.45 crore** written premium.
-2. **Referral converted at 36.14%** and Partner Bank at **36.01%**. Facebook/Instagram converted at **11.37%**. Partner Bank also had the highest premium per lead (**₹9,895**).
-3. **Health claim ratio is 29.80%** and **motor is 32.46%**. Term life is **208.49%** because a few death claims pay a large sum insured. The overall claim ratio of **66.64%** should not be read without that split.
-4. **First-term renewal is 73.72%**. Two-wheeler comprehensive renewed at **78.82%**; term with return of premium renewed at **68.25%**.
-5. **Renewal falls when the offered premium increase is larger.** Policies with a hike above 10% renewed at **63.01%**, versus **78.03%** when the increase was 10% or less.
-6. **Health smokers aged 40-49** have a **51.93%** claim ratio, versus **20.13%** for non-smokers in the same age band.
+Referral converted at 36.14%. Partner Bank was close at 36.01%, and it also had the highest premium per lead (₹9,895). Facebook/Instagram converted at 11.37%.
 
-A balanced logistic regression on renewal reached **ROC-AUC 0.619** on the hold-out set, with **61.7%** recall on lapsed policies. Accuracy was **58.9%**, below the **73.6%** majority-class baseline, because the model is trying to catch lapses rather than label everyone as renewed. It is an explainable baseline, not a production model.
+Health claim ratio is 29.80%. Motor is 32.46%. Term life is 208.49%, because a few death claims pay a large sum insured. The overall 66.64% doesn't mean much unless you split it that way.
+
+First-term renewal is 73.72%. Two-wheeler comprehensive renewed at 78.82%. Term with return of premium renewed at 68.25%.
+
+Renewal drops when the offered premium increase is larger. Policies with a hike above 10% renewed at 63.01%, versus 78.03% when the increase was 10% or less.
+
+Health smokers aged 40-49 have a 51.93% claim ratio. Non-smokers in the same age band are at 20.13%.
+
+I also fit a balanced logistic regression on renewal. Hold-out ROC-AUC was 0.619, with 61.7% recall on lapsed policies. Accuracy was 58.9%, below the 73.6% majority-class baseline, because I was trying to catch lapses rather than label everyone as renewed. It's a simple baseline I can explain. Not a production model.
 
 ## Charts
 
@@ -172,13 +113,10 @@ A balanced logistic regression on renewal reached **ROC-AUC 0.619** on the hold-
 
 ## Power BI
 
-Load `reports/powerbi/policy_analytics.csv` and `reports/powerbi/lead_funnel.csv`.
-A suggested five-page layout is in [`reports/powerbi_dashboard_layout.md`](reports/powerbi_dashboard_layout.md).
+Load `reports/powerbi/policy_analytics.csv` and `reports/powerbi/lead_funnel.csv`. I sketched a five-page layout in [`reports/powerbi_dashboard_layout.md`](reports/powerbi_dashboard_layout.md).
 
 ## What I'd do next
 
-- Add media cost by lead source so conversion can be compared with cost per issued policy.
-- Replace the simplified claim ratio with earned premium and a basic IBNR view.
-- Track second-year renewal, not only the first term.
-- Build the Power BI dashboard and add a city / product slicer for the claims page.
-- If real aggregator data became available, repeat the same SQL checks before trusting the synthetic patterns.
+I'd add media cost by lead source, otherwise conversion vs premium per lead is not a real ROI. The claim ratio should use earned premium, plus a basic IBNR view. I only looked at first-term renewal. Second year would tell me more. And if real aggregator data ever showed up, I'd rerun the same SQL checks before trusting these patterns.
+
+There's no media cost, earned premium, or real customer behaviour in this file. The generator plants directional patterns so the SQL and Python work can be practised.
