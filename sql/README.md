@@ -2,7 +2,6 @@
 
 `00_schema.sql` creates the SQLite tables. `python/build_database.py` loads the cleaned CSVs.
 
-Queries `01` to `15` answer business questions and write results to `sql/results/` when you run
-`python/run_sql.py`.
+Queries `01` to `15` answer the business questions. Run `python/run_sql.py` and the outputs go to `sql/results/`.
 
-Each file is commented with the question and the SQL techniques it uses.
+Each file has a short comment at the top with the question.

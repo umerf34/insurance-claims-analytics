@@ -1,7 +1,6 @@
-# Schema description
+# Schema
 
-All tables below are **synthetic**. They describe a fictional Indian insurance aggregator book
-(health, motor, and term life) covering 2023–2025. They are not Policybazaar or insurer records.
+All tables below are synthetic. They describe a fictional Indian insurance aggregator book (health, motor, and term life) covering 2023–2025. They are not Policybazaar or insurer records.
 
 Currency is Indian rupees (INR). Dates are ISO `YYYY-MM-DD` after cleaning.
 
@@ -121,9 +120,9 @@ agents 1───* policies *───1 products
 | lapse_reason | TEXT | Blank if renewed |
 | outreach_channel | TEXT | Channel used for renewal outreach |
 
-## Metric definitions used in this project
+## Metric definitions
 
-- **Conversion rate** = issued policies / leads.
-- **Claim ratio** = settled claim amount / written annual premium. This is a simplified portfolio ratio, not an earned-premium actuarial loss ratio.
-- **Renewal rate** = renewed policies / policies whose first term ended on or before 2025-12-31.
-- **Churn / lapse rate** = 1 − renewal rate, on the same eligible set.
+- Conversion rate = issued policies / leads.
+- Claim ratio = settled claim amount / written annual premium. This is a simplified portfolio ratio, not an earned-premium actuarial loss ratio.
+- Renewal rate = renewed policies / policies whose first term ended on or before 2025-12-31.
+- Churn / lapse rate = 1 − renewal rate, on the same eligible set.
