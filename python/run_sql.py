@@ -1,4 +1,4 @@
-"""Run every numbered SQL query against data/insurance.db and save CSV results."""
+"""Run the numbered SQL files and save each result as a CSV."""
 
 from __future__ import annotations
 

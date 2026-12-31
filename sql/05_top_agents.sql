@@ -1,6 +1,5 @@
 -- 05. Top agents by issued premium
--- Business question: Which agents write the most premium, and how do they rank overall?
--- Techniques: JOINs, aggregations, RANK window function.
+-- Who writes the most premium?
 
 WITH agent_book AS (
     SELECT

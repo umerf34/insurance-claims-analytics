@@ -1,6 +1,5 @@
 -- 15. Early claims and first-year renewal
--- Business question: Are policies with a claim in the first 30 days less likely to renew?
--- Techniques: CTE, JOINs, CASE, aggregations, subquery.
+-- Are policies with a claim in the first 30 days less likely to renew?
 
 WITH first_claim AS (
     SELECT

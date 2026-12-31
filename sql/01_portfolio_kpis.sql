@@ -1,6 +1,5 @@
 -- 01. Portfolio snapshot
--- Business question: What is the overall size of the book, and what are the headline KPIs?
--- Techniques: aggregations, CASE, scalar subqueries.
+-- How big is the book, and what are the headline rates?
 
 SELECT
     (SELECT COUNT(*) FROM leads) AS total_leads,

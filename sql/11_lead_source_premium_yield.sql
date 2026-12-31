@@ -1,7 +1,6 @@
 -- 11. Premium yield by lead source
--- Business question: After conversion, which channels produce the most written premium per lead?
--- Techniques: CTE, LEFT JOIN, aggregations.
--- This is a simple yield metric, not a full marketing ROI (media cost is not in the dataset).
+-- Which channels produce the most written premium per lead?
+-- Yield only. Media cost is not in the data, so this is not ROI.
 
 WITH source_leads AS (
     SELECT

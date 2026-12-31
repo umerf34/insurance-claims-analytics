@@ -1,7 +1,6 @@
 -- 10. Claim settlement turnaround by product line
--- Business question: How long do settled claims take, and does TAT differ by product?
--- Techniques: JOINs, aggregations, CASE.
--- Pending claims are excluded because they do not yet have a settlement duration.
+-- How long do settled claims take, and does that differ by product?
+-- Pending claims are left out because they have no settlement duration yet.
 
 SELECT
     pr.product_line,

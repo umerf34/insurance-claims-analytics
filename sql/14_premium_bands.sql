@@ -1,6 +1,5 @@
 -- 14. Policy count and claim ratio by premium band
--- Business question: Do higher-premium policies have a different claim ratio?
--- Techniques: CASE, JOINs, aggregations.
+-- Do higher-premium policies have a different claim ratio?
 
 WITH banded AS (
     SELECT

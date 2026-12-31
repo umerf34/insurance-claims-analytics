@@ -1,7 +1,6 @@
 -- 04. Conversion funnel by lead source
--- Business question: Which acquisition channels turn leads into issued policies?
--- Techniques: CTE, CASE, aggregations.
--- Funnel stages are stored as the furthest stage reached, so later stages include earlier ones.
+-- Which channels actually turn leads into issued policies?
+-- funnel_stage is the furthest stage reached, so later stages include earlier ones.
 
 WITH funnel AS (
     SELECT

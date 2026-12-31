@@ -1,5 +1,4 @@
--- SQLite schema for the synthetic insurance aggregator dataset.
--- Tables are loaded from data/cleaned/*.csv by python/build_database.py.
+-- SQLite schema. python/build_database.py loads data/cleaned/*.csv into these tables.
 
 PRAGMA foreign_keys = ON;
 

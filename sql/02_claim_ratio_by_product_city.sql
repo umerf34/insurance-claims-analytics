@@ -1,7 +1,6 @@
 -- 02. Claim ratio by product line and city
--- Business question: Where is claims cost high relative to premium?
--- Techniques: JOINs, aggregations, CASE.
--- Claim ratio = settled claims / written premium. Pending claims contribute 0 settled amount.
+-- Where is claims cost high relative to premium?
+-- Claim ratio = settled claims / written premium. Pending claims add 0 settled.
 
 WITH policy_premium AS (
     SELECT

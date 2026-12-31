@@ -1,4 +1,4 @@
-"""Export a denormalised CSV that can be loaded into Power BI or Excel."""
+"""Write the two CSVs meant for Power BI or Excel."""
 
 from __future__ import annotations
 
