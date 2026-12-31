@@ -1,4 +1,4 @@
-"""Write reports/insights.md from the latest SQL results and cleaned tables."""
+"""Write reports/insights.md from the latest SQL results."""
 
 from __future__ import annotations
 
@@ -66,73 +66,78 @@ def main() -> None:
     no_claim = early[early.claim_timing == "No claim"].iloc[0]
 
     lines = [
-        "# Insights summary",
+        "# Insights",
         "",
-        "All figures below come from the synthetic dataset generated with seed 42.",
+        "All figures below come from the synthetic dataset generated with seed 42. "
         "They describe this sample book only. They are not Policybazaar results.",
         "",
-        "## Headline KPIs",
+        "## Headline numbers",
         "",
-        f"- Leads: **{int(kpi.total_leads):,}**",
-        f"- Policies issued: **{int(kpi.policies_issued):,}**",
-        f"- Lead-to-policy conversion: **{kpi.conversion_rate_pct:.2f}%**",
-        f"- Written premium: **{inr(kpi.written_premium_inr)}**",
-        f"- Settled claims: **{inr(kpi.settled_claims_inr)}**",
-        f"- Overall claim ratio: **{kpi.claim_ratio_pct:.2f}%**",
-        f"- Health + motor claim ratio: **{gi_ratio:.2f}%**",
-        f"- First-term renewal rate: **{kpi.renewal_rate_pct:.2f}%** (lapse rate **{kpi.lapse_rate_pct:.2f}%**)",
+        f"- Leads: {int(kpi.total_leads):,}",
+        f"- Policies issued: {int(kpi.policies_issued):,}",
+        f"- Lead-to-policy conversion: {kpi.conversion_rate_pct:.2f}%",
+        f"- Written premium: {inr(kpi.written_premium_inr)}",
+        f"- Settled claims: {inr(kpi.settled_claims_inr)}",
+        f"- Overall claim ratio: {kpi.claim_ratio_pct:.2f}%",
+        f"- Health + motor claim ratio: {gi_ratio:.2f}%",
+        f"- First-term renewal rate: {kpi.renewal_rate_pct:.2f}% (lapse rate {kpi.lapse_rate_pct:.2f}%)",
         "",
-        "## Key findings",
+        "## What stood out",
         "",
-        f"1. **Referral and partner-bank leads convert far better than paid social.** "
-        f"{best_source.lead_source} converted at **{best_source.lead_to_policy_pct:.2f}%**, "
-        f"while {worst_source.lead_source} converted at **{worst_source.lead_to_policy_pct:.2f}%**. "
+        f"Referral and partner-bank leads convert much better than paid social. "
+        f"{best_source.lead_source} converted at {best_source.lead_to_policy_pct:.2f}%. "
+        f"{worst_source.lead_source} converted at {worst_source.lead_to_policy_pct:.2f}%. "
         f"{best_yield.lead_source} also produced the highest written premium per lead "
-        f"(**{inr(best_yield.premium_per_lead_inr)}**).",
+        f"({inr(best_yield.premium_per_lead_inr)}).",
         "",
-        f"2. **Health and motor claim ratios are moderate; term life dominates the overall ratio.** "
-        f"Health claim ratio is **{line_ratio.get('Health', float('nan')):.2f}%** and motor is "
-        f"**{line_ratio.get('Motor', float('nan')):.2f}%**. Term life is **{line_ratio.get('Term Life', float('nan')):.2f}%** "
+        f"Health and motor claim ratios are moderate. Term life is what pulls the overall ratio up. "
+        f"Health is {line_ratio.get('Health', float('nan')):.2f}% and motor is "
+        f"{line_ratio.get('Motor', float('nan')):.2f}%. Term life is {line_ratio.get('Term Life', float('nan')):.2f}% "
         f"because a small number of death claims pay a large sum insured.",
         "",
-        f"3. **Larger renewal premium increases line up with weaker retention.** "
+        f"Larger renewal premium increases line up with weaker retention. "
         f"Policies offered a premium increase of more than 10% renewed at "
-        f"**{100 * high_increase.renewed_flag.mean():.2f}%** "
+        f"{100 * high_increase.renewed_flag.mean():.2f}% "
         f"({len(high_increase):,} policies), versus "
-        f"**{100 * modest_increase.renewed_flag.mean():.2f}%** "
+        f"{100 * modest_increase.renewed_flag.mean():.2f}% "
         f"when the increase was 10% or less ({len(modest_increase):,} policies).",
         "",
-        f"4. **Renewal is uneven across products.** "
-        f"{best_product.product_name} renewed at **{best_product.renewal_rate_pct:.2f}%**, "
-        f"while {worst_product.product_name} renewed at **{worst_product.renewal_rate_pct:.2f}%**.",
+        f"Renewal is uneven across products. "
+        f"{best_product.product_name} renewed at {best_product.renewal_rate_pct:.2f}%. "
+        f"{worst_product.product_name} renewed at {worst_product.renewal_rate_pct:.2f}%.",
         "",
-        f"5. **Health smokers aged 40-49 show a higher claim ratio than non-smokers in the same age band.** "
-        f"Smokers: **{smoker_ratio:.2f}%**. Non-smokers: **{nonsmoker_ratio:.2f}%**.",
+        f"Health smokers aged 40-49 have a higher claim ratio than non-smokers in the same age band. "
+        f"Smokers: {smoker_ratio:.2f}%. Non-smokers: {nonsmoker_ratio:.2f}%.",
         "",
-        f"6. **Issued premium peaked in {peak_month.issue_month}** at "
-        f"**{inr(peak_month.written_premium_inr)}** across {int(peak_month.policies_issued):,} policies. "
+        f"Issued premium peaked in {peak_month.issue_month} at "
+        f"{inr(peak_month.written_premium_inr)} across {int(peak_month.policies_issued):,} policies. "
         "January 2026 is a partial spillover month: some late-December 2025 leads convert after year-end. "
         "The monthly series is in `sql/results/06_monthly_premium_trend.csv`.",
         "",
-        "## A result that should not be over-read",
+        "## One result I would not use",
         "",
-        f"Policies with a claim in the first 30 days renewed at **{early_30.renewal_rate_pct:.2f}%**, "
-        f"versus **{no_claim.renewal_rate_pct:.2f}%** for policies with no claim. "
-        f"Only **{int(early_30.policies_due)}** renewal-eligible policies had such an early claim, "
+        f"Policies with a claim in the first 30 days renewed at {early_30.renewal_rate_pct:.2f}%, "
+        f"versus {no_claim.renewal_rate_pct:.2f}% for policies with no claim. "
+        f"Only {int(early_30.policies_due)} renewal-eligible policies had such an early claim, "
         "so this slice is too small for a retention decision.",
         "",
-        "## Suggested actions for a business team",
+        "## What I would tell a business team",
         "",
-        "- Shift more assisted follow-up toward high-intent sources (referral, partner bank, organic) and review paid-social lead quality.",
-        "- Track health and motor claim ratios separately from term life.",
-        "- Test smaller renewal increases, or clearer value communication, when the offered hike is above 10%.",
-        "- Review health pricing and underwriting for smokers in the 40-49 band.",
+        "Put more assisted follow-up on high-intent sources (referral, partner bank, organic) and look harder at paid-social lead quality.",
         "",
-        "## What this analysis does not include",
+        "Track health and motor claim ratios separately from term life.",
         "",
-        "- Media cost, so premium-per-lead is not a full ROI.",
-        "- Earned premium or IBNR, so the claim ratio is a simplified settled/written measure.",
-        "- Real customer behaviour. The generator plants directional patterns so the SQL and Python work can be practised.",
+        "When the offered renewal hike is above 10%, test a smaller increase, or at least explain the change more clearly.",
+        "",
+        "Review health pricing and underwriting for smokers in the 40-49 band.",
+        "",
+        "## What this does not cover",
+        "",
+        "No media cost, so premium-per-lead is not a full ROI.",
+        "",
+        "No earned premium or IBNR, so the claim ratio is a simplified settled/written measure.",
+        "",
+        "No real customer behaviour. The generator plants directional patterns so the SQL and Python work can be practised.",
     ]
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)}")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the synthetic dataset, SQLite database, SQL results, notebook, and reports.
+# Rebuild data, database, SQL results, notebook, and reports.
 set -euo pipefail
 cd "$(dirname "$0")"
 

@@ -1,4 +1,4 @@
-"""Create data/insurance.db from the cleaned CSVs and sql/00_schema.sql."""
+"""Load cleaned CSVs into data/insurance.db using sql/00_schema.sql."""
 
 from __future__ import annotations
 

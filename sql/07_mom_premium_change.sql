@@ -1,6 +1,5 @@
 -- 07. Month-on-month premium change
--- Business question: In which months did issued premium jump or drop versus the previous month?
--- Techniques: CTE, LAG window function, CASE.
+-- Which months jumped or dropped versus the previous month?
 
 WITH monthly AS (
     SELECT

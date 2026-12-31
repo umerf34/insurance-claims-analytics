@@ -1,7 +1,6 @@
 -- 03. Renewal and lapse rate by product
--- Business question: Which products keep customers at the first renewal?
--- Techniques: JOINs, aggregations, CASE.
--- Only policies whose first term has ended appear in the renewals table.
+-- Which products keep customers at first renewal?
+-- Only policies whose first term has ended are in the renewals table.
 
 SELECT
     pr.product_line,

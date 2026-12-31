@@ -1,8 +1,6 @@
 -- 13. Agent rank within each city
--- Business question: Who is the top premium writer in each city?
--- Techniques: JOINs, aggregations, RANK partitioned by city.
--- The outer query keeps the top 3 agents per city. SQLite cannot filter a
--- window function in the same SELECT WHERE clause, so RANK is applied first.
+-- Who writes the most premium in each city?
+-- Top 3 per city. SQLite can't filter a window function in the same SELECT, so RANK comes first.
 
 WITH agent_city AS (
     SELECT

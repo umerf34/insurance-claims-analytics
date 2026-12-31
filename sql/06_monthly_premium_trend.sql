@@ -1,6 +1,5 @@
 -- 06. Monthly written premium and running total
--- Business question: How did issued premium build over 2023-2025?
--- Techniques: aggregations, running total window function.
+-- How did issued premium build over 2023-2025?
 
 WITH monthly AS (
     SELECT

@@ -1,7 +1,6 @@
 -- 09. Claims larger than the city average
--- Business question: Which individual claims sit well above the typical settled amount in that city?
--- Techniques: subquery, JOINs.
--- Useful as a watch-list for large-loss review, not as a fraud label.
+-- Which claims sit well above the typical settled amount in that city?
+-- Watch-list for large losses, not a fraud label.
 
 SELECT
     c.claim_id,

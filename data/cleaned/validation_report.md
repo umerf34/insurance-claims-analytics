@@ -1,4 +1,4 @@
-# Data cleaning and validation report
+# Cleaning and validation
 
 Source: synthetic raw extract in `data/raw/`.
 

@@ -1,6 +1,5 @@
 -- 08. High-risk customer segments
--- Business question: Which age / smoker / product groups generate the highest claim ratio?
--- Techniques: CTE, CASE, JOINs, aggregations.
+-- Which age / smoker / product groups have the highest claim ratio?
 
 WITH policy_features AS (
     SELECT

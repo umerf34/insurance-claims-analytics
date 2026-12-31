@@ -1,13 +1,11 @@
 """
-Generate a reproducible synthetic insurance-aggregator dataset.
+Generate a synthetic insurance-aggregator dataset.
 
-This is NOT real Policybazaar, insurer, or customer data.
-Every table is created from a fixed random seed so the same CSVs
-are produced on every run.
+Not real Policybazaar, insurer, or customer data. Seed is fixed so the
+same CSVs come out on every run.
 
-The generator writes intentionally messy raw CSVs (mixed city spellings,
-currency symbols, duplicate leads, date formats) so the cleaning step
-has real work to do.
+Raw files are messy on purpose (city spellings, currency symbols,
+duplicate leads, date formats) so cleaning has something to do.
 """
 
 from __future__ import annotations
@@ -130,10 +128,10 @@ def _random_dates(rng: np.random.Generator, n: int, start: pd.Timestamp, end: pd
 
 
 def _seasonal_lead_dates(rng: np.random.Generator, n: int, product_line: str) -> pd.DatetimeIndex:
-    """Draw lead dates with product-specific seasonality."""
+    """Lead dates, with a bump in each product's peak months."""
     dates = _random_dates(rng, n, START_DATE, END_DATE)
     months = dates.month.to_numpy()
-    # Keep a date with higher probability in peak months; otherwise redraw once.
+    # Peak months keep the date; off-peak dates get one redraw chance.
     if product_line == "Health":
         peak = np.isin(months, [1, 2, 3, 11])
     elif product_line == "Motor":
@@ -288,7 +286,6 @@ def build_leads_policies_claims_renewals(
             drop_reason = ""
             days_to_convert = int(rng.integers(1, 28))
         else:
-            # Drop at different funnel stages.
             stage_roll = rng.random()
             if stage_roll < 0.38:
                 funnel_stage = "Lead"
@@ -308,12 +305,10 @@ def build_leads_policies_claims_renewals(
             payment_mode = _choice(rng, PAYMENT_MODES, p=[0.48, 0.18, 0.16, 0.18])
             sum_insured = int(product[4] * rng.choice([0.5, 1.0, 1.0, 1.5, 2.0]))
 
-            # Status depends on whether the first term has ended by the as-of date.
             matured = end <= AS_OF_DATE
             had_claim = False
             rejected_claim = False
 
-            # Claims during the first policy year (or until as-of if still active).
             cover_end = min(end, AS_OF_DATE)
             exposure_days = max((cover_end - start).days, 0)
             freq = product[7]
@@ -324,7 +319,6 @@ def build_leads_policies_claims_renewals(
             elif line == "Motor":
                 freq *= motor_mult
                 freq += 0.05 if age < 25 else 0.0
-            # Scale annual frequency by exposure.
             expected_claims = freq * (exposure_days / 365.0)
             n_claims = int(rng.poisson(expected_claims))
             n_claims = min(n_claims, 3 if line != "Term Life" else 1)
@@ -386,7 +380,6 @@ def build_leads_policies_claims_renewals(
                 claim_seq += 1
 
             if matured:
-                # Renewal decision for policies whose first term has ended.
                 prev_premium = quoted
                 increase = rng.normal(0.07, 0.05)
                 if had_claim:
@@ -491,7 +484,7 @@ def dirty_extracts(
     claims: pd.DataFrame,
     renewals: pd.DataFrame,
 ) -> dict[str, pd.DataFrame]:
-    """Write raw files that look like a messy operations extract."""
+    """Mess up the clean tables so they look like an ops extract."""
     raw_customers = customers.copy()
     raw_agents = agents.copy()
     raw_products = products.copy()
@@ -500,7 +493,7 @@ def dirty_extracts(
     raw_claims = claims.copy()
     raw_renewals = renewals.copy()
 
-    # Mixed city spellings and whitespace.
+    # Mix city spellings and stray spaces.
     def messy_city(city: str) -> str:
         aliases = CITY_ALIASES.get(city)
         if aliases and rng.random() < 0.28:
@@ -513,7 +506,7 @@ def dirty_extracts(
     raw_leads["city"] = raw_leads["city"].map(messy_city)
     raw_policies["city"] = raw_policies["city"].map(messy_city)
 
-    # Missing ages and mixed gender labels.
+    # Drop some ages and mix M/F with Male/Female.
     miss_idx = rng.choice(raw_customers.index, size=int(0.035 * len(raw_customers)), replace=False)
     raw_customers.loc[miss_idx, "age"] = np.nan
     gender_map_idx = rng.choice(raw_customers.index, size=int(0.12 * len(raw_customers)), replace=False)
@@ -521,7 +514,7 @@ def dirty_extracts(
         {"Male": "M", "Female": "F"}
     )
 
-    # Product names with extra spaces / casing issues.
+    # Extra spaces on product names, some lowercase lead sources.
     raw_products["product_name"] = raw_products["product_name"].map(
         lambda x: f" {x} " if rng.random() < 0.4 else x
     )
@@ -529,11 +522,11 @@ def dirty_extracts(
         lambda x: x.lower() if rng.random() < 0.08 else x
     )
 
-    # Duplicate a slice of leads (same lead_id, later extract).
+    # Same lead_id showing up twice, like a later extract.
     dupes = raw_leads.sample(n=120, random_state=SEED).copy()
     raw_leads = pd.concat([raw_leads, dupes], ignore_index=True)
 
-    # Currency strings and mixed date formats.
+    # Some amounts as currency strings, some dates as DD/MM/YYYY.
     raw_policies["annual_premium_inr"] = raw_policies["annual_premium_inr"].map(
         lambda v: f"₹{v:,.2f}" if rng.random() < 0.55 else v
     )
@@ -553,7 +546,7 @@ def dirty_extracts(
     raw_policies["issue_date"] = raw_policies["issue_date"].map(maybe_dmy)
     raw_claims["claim_date"] = raw_claims["claim_date"].map(maybe_dmy)
 
-    # A handful of orphan claims with unknown policy ids, to be dropped in cleaning.
+    # Orphan claims with fake policy ids. Cleaning should drop these.
     orphans = []
     for j in range(1, 7):
         orphans.append(
@@ -601,9 +594,9 @@ def main() -> None:
     readme = RAW_DIR / "README.md"
     readme.write_text(
         "# Raw extract\n\n"
-        "These CSVs are **synthetic**. They were generated by `python/generate_data.py` "
-        f"with seed `{SEED}`.\n\n"
-        "They include realistic mess: mixed city names, currency symbols, duplicate leads, "
+        "These CSVs are synthetic. I generated them with `python/generate_data.py` "
+        f"and seed `{SEED}`.\n\n"
+        "They are messy on purpose: mixed city names, currency symbols, duplicate leads, "
         "missing ages, mixed date formats, and a few orphan claim rows.\n"
         "Run `python/clean_validate.py` to produce `data/cleaned/`.\n",
         encoding="utf-8",

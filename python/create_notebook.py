@@ -1,4 +1,4 @@
-"""Create the analysis notebook. Execution is handled separately by nbconvert."""
+"""Write the analysis notebook. nbconvert runs it afterwards."""
 
 from __future__ import annotations
 
@@ -31,14 +31,14 @@ def main() -> None:
 
     nb.cells = [
         md(
-            "# Insurance policies, claims, and conversion analytics\n\n"
-            "**Author:** Umer Farooq  \n"
-            "**Data:** synthetic Indian insurance-aggregator extract (seed 42). "
-            "This is not real Policybazaar or insurer data.\n\n"
-            "This notebook cleans nothing by itself — it reads `data/cleaned/` — and then "
-            "walks through EDA, business charts, and a simple renewal model."
+            "# Insurance leads, claims, and renewals\n\n"
+            "Umer Farooq\n\n"
+            "Data is a synthetic Indian insurance-aggregator extract (seed 42). "
+            "Not real Policybazaar or insurer data.\n\n"
+            "Cleaning already happened in `python/clean_validate.py`. This notebook "
+            "reads `data/cleaned/`, then does EDA, charts, and a small renewal model."
         ),
-        md("## 1. Setup and load cleaned tables"),
+        md("## Setup"),
         code(
             "from pathlib import Path\n"
             "import warnings\n"
@@ -94,7 +94,7 @@ def main() -> None:
             "print('claims', claims.shape)\n"
             "print('renewals', renewals.shape)"
         ),
-        md("## 2. Data quality checks on the cleaned tables"),
+        md("## Quick checks on the cleaned tables"),
         code(
             "quality = pd.DataFrame({\n"
             "    'table': ['customers', 'leads', 'policies', 'claims', 'renewals'],\n"
@@ -125,10 +125,10 @@ def main() -> None:
             "print(claims.claim_status.value_counts())"
         ),
         md(
-            "Missing cells in `leads` and `claims` are expected: unconverted leads have no "
+            "Missing cells in `leads` and `claims` are expected. Unconverted leads have no "
             "`days_to_convert`, and pending claims have no `settlement_days`."
         ),
-        md("## 3. Portfolio snapshot"),
+        md("## Portfolio snapshot"),
         code(
             "written_premium = policies.annual_premium_inr.sum()\n"
             "settled_claims = claims.settled_amount_inr.sum()\n"
@@ -150,9 +150,9 @@ def main() -> None:
         ),
         md(
             "The overall claim ratio is pulled up by a few term-life death claims. "
-            "Health and motor are reviewed separately below."
+            "Health and motor need to be looked at separately."
         ),
-        md("## 4. Lead conversion by source"),
+        md("## Lead conversion by source"),
         code(
             "funnel = (\n"
             "    leads.groupby('lead_source')\n"
@@ -173,7 +173,7 @@ def main() -> None:
             "    ax.text(value + 0.3, i, f'{value:.1f}%', va='center')\n"
             "save_chart(fig, 'conversion_by_lead_source.png')"
         ),
-        md("## 5. Claim ratio by product line"),
+        md("## Claim ratio by product line"),
         code(
             "policy_claims = policies.merge(products, on='product_id')\n"
             "settled_by_policy = claims.groupby('policy_id', as_index=False).settled_amount_inr.sum()\n"
@@ -206,10 +206,10 @@ def main() -> None:
         ),
         md(
             "Term life has a very high claim ratio because death claims pay a large sum insured "
-            "while annual premium is small. That is expected for this product, and it is why "
-            "health and motor should be monitored on their own."
+            "while annual premium is small. That's expected for this product. Health and motor "
+            "should be watched on their own."
         ),
-        md("## 6. Health and motor claim ratio by city"),
+        md("## Health and motor claim ratio by city"),
         code(
             "gi = policy_claims[policy_claims.product_line.isin(['Health', 'Motor'])]\n"
             "by_city = (\n"
@@ -232,7 +232,7 @@ def main() -> None:
             "ax.set_title('Health and motor claim ratio by city (%)')\n"
             "save_chart(fig, 'claim_ratio_city_heatmap.png')"
         ),
-        md("## 7. Monthly written premium"),
+        md("## Monthly written premium"),
         code(
             "monthly = (\n"
             "    policies.assign(issue_month=policies.issue_date.dt.to_period('M').astype(str))\n"
@@ -252,7 +252,7 @@ def main() -> None:
             "ax.set_title('Monthly written premium')\n"
             "save_chart(fig, 'monthly_premium_trend.png')"
         ),
-        md("## 8. Renewal rate and premium change"),
+        md("## Renewal rate and premium change"),
         code(
             "renewal_prod = (\n"
             "    renewals.merge(policies[['policy_id', 'product_id']], on='policy_id')\n"
@@ -299,7 +299,7 @@ def main() -> None:
             "ax.set_title('Renewal rate falls as the premium increase gets larger')\n"
             "save_chart(fig, 'renewal_vs_premium_change.png')"
         ),
-        md("## 9. High-risk health segment: smokers"),
+        md("## Health smokers"),
         code(
             "health = policy_claims[policy_claims.product_line == 'Health'].merge(\n"
             "    customers[['customer_id', 'age', 'smoker_flag']], on='customer_id'\n"
@@ -322,14 +322,13 @@ def main() -> None:
             "ax.set_title('Health claim ratio by age and smoking status')\n"
             "save_chart(fig, 'health_claim_ratio_smoker_age.png')"
         ),
-        md("## 10. Simple renewal model (logistic regression)"),
+        md("## Simple renewal model"),
         md(
-            "This is an explainable baseline, not a production retention model. "
-            "The target is `renewed_flag` on policies that reached first renewal. "
-            "Metrics are reported on a held-out 25% test set.\n\n"
-            "About 74% of eligible policies renew, so a model that always predicts "
-            "'renewed' can look accurate while missing every lapse. The model below "
-            "uses `class_weight='balanced'` so lapse cases are not ignored."
+            "Logistic regression on `renewed_flag` for policies that reached first renewal. "
+            "Hold-out is 25%. This is a baseline I can explain, not a production retention model.\n\n"
+            "About 74% of eligible policies renew, so always predicting 'renewed' can look "
+            "accurate while missing every lapse. I used `class_weight='balanced'` so lapses "
+            "are not ignored."
         ),
         code(
             "claim_flag = claims.groupby('policy_id').size().rename('claim_count')\n"
@@ -399,13 +398,11 @@ def main() -> None:
             "save_chart(fig, 'renewal_model_coefficients.png')"
         ),
         md(
-            "## 11. Notes on the model\n\n"
-            "- Accuracy should be compared with the majority-class baseline, because most eligible policies renew.\n"
-            "- ROC-AUC is the more useful ranking metric if the business wants to prioritise outreach.\n"
-            "- A ROC-AUC near 0.62 means the model ranks renewals only modestly better than chance.\n"
-            "- Coefficients are directional associations in this synthetic book, not causal effects.\n"
-            "- Premium change is one of the clearer negative signals, which matches the renewal-band chart.\n"
-            "- A next step would be to add media cost, complaint history, and competitor quotes."
+            "## Notes on the model\n\n"
+            "Accuracy should be compared with the majority-class baseline, because most eligible policies renew. "
+            "ROC-AUC is more useful if the point is ranking who to call. Near 0.62, the model ranks renewals only a bit better than chance.\n\n"
+            "Coefficients are associations in this synthetic book, not causal effects. Premium change is one of the clearer negative signals, which matches the renewal-band chart.\n\n"
+            "Next I'd want media cost, complaint history, and competitor quotes. None of that is in this file."
         ),
     ]
 

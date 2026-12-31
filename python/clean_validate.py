@@ -1,12 +1,8 @@
 """
-Clean and validate the synthetic raw insurance extract.
+Clean the raw extract and check the cleaned tables.
 
-Steps:
-1. Standardise city names, gender labels, product names, and lead sources.
-2. Parse currency strings and mixed date formats.
-3. Drop duplicate leads and orphan claims.
-4. Impute missing ages with the median age.
-5. Check primary keys, foreign keys, and simple business rules.
+City names, gender, sources, currency strings, mixed dates, duplicate
+leads, orphan claims, missing ages. Then PK/FK checks.
 """
 
 from __future__ import annotations
@@ -71,7 +67,7 @@ STATUS_CANONICAL = {
 
 
 def parse_inr(value) -> float:
-    """Convert values such as '₹12,450.00' or '12,450.00' to float."""
+    """Turn '₹12,450.00' or '12,450.00' into a float."""
     if pd.isna(value):
         return np.nan
     if isinstance(value, (int, float, np.integer, np.floating)):
@@ -83,7 +79,7 @@ def parse_inr(value) -> float:
 
 
 def parse_date(series: pd.Series) -> pd.Series:
-    """Parse ISO dates and DD/MM/YYYY dates into datetime64."""
+    """ISO dates first, then DD/MM/YYYY for whatever is left."""
     iso = pd.to_datetime(series, format="%Y-%m-%d", errors="coerce")
     dmy = pd.to_datetime(series, format="%d/%m/%Y", errors="coerce")
     return iso.fillna(dmy)
@@ -258,7 +254,7 @@ def main() -> None:
 
     report = CLEAN_DIR / "validation_report.md"
     lines = [
-        "# Data cleaning and validation report",
+        "# Cleaning and validation",
         "",
         "Source: synthetic raw extract in `data/raw/`.",
         "",

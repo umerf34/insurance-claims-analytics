@@ -1,6 +1,5 @@
 -- 12. Customers holding more than one product line
--- Business question: How common is cross-sell, and do multi-line customers renew differently?
--- Techniques: CTE, subquery, JOINs, CASE.
+-- How common is cross-sell, and do multi-line customers renew differently?
 
 WITH customer_lines AS (
     SELECT
